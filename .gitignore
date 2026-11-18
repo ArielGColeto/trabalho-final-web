@@ -1,0 +1,19 @@
+# Editor e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dependencias e artefatos locais
+node_modules/
+dist/
+build/
+
+# Segredos (nao utilizar neste trabalho)
+.env
+.env.*
+!.env.example
+
+# Temporarios
+*.log
+*.tmp
