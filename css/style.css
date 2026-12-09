@@ -1,0 +1,352 @@
+/* =====================================================
+   NEXGEN TECH - CSS do trabalho final de Programacao Web
+   Usado no index.html e no admin.html.
+   O Bootstrap organiza as colunas, os formularios e as tabelas.
+   Este arquivo personaliza a aparencia dos componentes.
+
+   Paleta: fundo azul-escuro, paineis azulados, roxo e ciano.
+   !important: usado quando uma classe do Bootstrap ja usa
+   essa prioridade (ex.: bg-light, bg-white, rounded).
+   ===================================================== */
+
+/* 1. ESTILO GERAL - vale para as duas paginas */
+body.bg-light {
+    /* Degrade: muda a cor do fundo de cima para baixo. */
+    background: linear-gradient(150deg, #17152f, #090e1a 45%, #111b30);
+    background-color: #090e1a !important;
+    color: #edf0ff;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    color-scheme: dark; /* Controles nativos em tema escuro. */
+}
+
+h1, h2, h3 {
+    font-weight: bold;
+    color: #f4f3ff;
+}
+
+p, li {
+    color: #c6cee2;
+}
+
+/* O JS controla o atributo hidden; o CSS respeita essa escolha. */
+[hidden] {
+    display: none !important;
+}
+
+/* 2. CABECALHO, MENU E RODAPE */
+header, footer {
+    background-color: #0c1222 !important;
+    border-bottom: 1px solid #343e5b;
+}
+
+header h1 {
+    color: #a995ff;
+    letter-spacing: 1px;
+}
+
+header .nav {
+    gap: 5px;
+    align-items: center; /* Alinha os itens do menu na vertical. */
+}
+
+header .nav-link {
+    color: #dce3fa !important;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+/* :hover aplica o estilo quando o mouse passa sobre o elemento. */
+header .nav-link:hover {
+    background-color: #282442;
+    color: #ffffff !important;
+}
+
+footer {
+    border-top: 1px solid #343e5b;
+    border-bottom: none;
+}
+
+/* 3. SECOES E CARDS - classes que ja existem nos HTMLs */
+.bg-white, .card {
+    background-color: #141d32 !important;
+    color: #edf0ff;
+    border: 1px solid #303d59;
+    border-radius: 18px !important;
+}
+
+.shadow-sm {
+    /* Deslocamento horizontal, vertical, desfoque e cor da sombra. */
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25) !important;
+}
+
+main section {
+    scroll-margin-top: 16px;
+}
+
+main h2 {
+    /* A barra roxa destaca os titulos sem precisar de HTML extra. */
+    border-left: 4px solid #9579ff;
+    padding-left: 12px;
+    margin-bottom: 20px;
+}
+
+/* Ajusta as cores das classes de texto do Bootstrap. */
+.text-muted 
+{ 
+    color: #b0bdd7 !important; 
+}
+.text-info 
+{ 
+    color: #67e8f9 !important; 
+}
+.text-danger 
+{ 
+    color: #ff9ba9 !important; 
+}
+.text-success 
+{ 
+    color: #78e4b2 !important; 
+}
+.text-warning 
+{ 
+    color: #ffce81 !important; 
+}
+
+/* 4. APRESENTACAO DO SITE (HERO) */
+#inicio {
+    background: linear-gradient(125deg, #272047, #162944) !important;
+    padding: 48px !important;
+    border-color: #514779;
+}
+
+#inicio h2 {
+    font-size: 42px;
+    line-height: 1.15;
+    border-left: none;
+    padding-left: 0;
+}
+
+#inicio p {
+    font-size: 17px;
+}
+
+#inicio ul {
+    padding-left: 22px;
+    margin-bottom: 25px;
+}
+
+#inicio li {
+    margin-bottom: 8px;
+}
+
+#inicio img {
+    /* Preserva a proporcao da imagem que ja existe no projeto. */
+    width: 100%;
+    height: auto;
+    border: 1px solid #665994;
+    border-radius: 16px !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* 5. BOTOES - o Bootstrap continua cuidando do tamanho e layout */
+.btn {
+    border-radius: 9px;
+    font-weight: bold;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary {
+    background-color: #7150d8;
+    background-image: linear-gradient(110deg, #6842cb, #3864ad);
+    border: 1px solid #9579ff;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-image: none;
+    background-color: #6340bd;
+    border-color: #b5a3ff;
+    box-shadow: 0 0 16px rgba(149, 121, 255, 0.4);
+}
+
+.btn-secondary {
+    background-color: #273650;
+    border-color: #52617c;
+    color: #ffffff;
+}
+
+.btn-secondary:hover {
+    background-color: #344765;
+    border-color: #7285a6;
+}
+
+.btn-outline-light {
+    color: #67e8f9;
+    border-color: #67e8f9;
+}
+
+.btn-outline-light:hover {
+    background-color: #67e8f9;
+    color: #0c1222;
+}
+
+/* 6. FORMULARIOS (login, cadastros, simulador e contato) */
+.form-label {
+    color: #dce3fa;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-control, .form-select {
+    background-color: #0d1526;
+    color: #f4f3ff;
+    border: 1px solid #465775;
+    border-radius: 9px;
+    padding: 10px 12px;
+}
+
+/* ::placeholder altera a cor do texto de exemplo dos inputs. */
+.form-control::placeholder {
+    color: #a3b1ca;
+    opacity: 1;
+}
+
+/* :focus indica o campo selecionado, inclusive pelo teclado. */
+.form-control:focus, .form-select:focus {
+    background-color: #0d1526;
+    color: #ffffff;
+    border-color: #9579ff;
+    box-shadow: 0 0 0 3px rgba(149, 121, 255, 0.25);
+}
+
+.form-select {
+    /* O Bootstrap define uma seta escura; aqui usamos uma seta nativa. */
+    background-image: none;
+    appearance: auto;
+    padding-right: 12px;
+}
+
+.form-control:disabled, .form-select:disabled {
+    background-color: #273650;
+    color: #c6cee2;
+}
+
+fieldset {
+    border-color: #465775 !important;
+    background-color: #10192c;
+}
+
+legend {
+    color: #67e8f9;
+}
+
+/* 7. CATALOGO E SIMULADOR */
+#lista-catalogo .card {
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#lista-catalogo .card:hover {
+    border-color: #9579ff;
+    box-shadow: 0 8px 24px rgba(149, 121, 255, 0.2);
+}
+
+#resultado-simulador {
+    background-color: #112e3a;
+    color: #c5f7fa;
+    border: 1px solid #38717c;
+    border-radius: 12px;
+}
+
+#res-total {
+    color: #67e8f9;
+    font-size: 24px;
+}
+
+.alert-warning {
+    background-color: #392e22;
+    color: #ffce81;
+    border-color: #806039;
+}
+
+/* 8. LOGIN E PAINEL ADMINISTRATIVO */
+#tela-login .card {
+    padding: 32px !important;
+    border-color: #65539e;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35) !important;
+}
+
+#tela-login h1, #tela-login a, #usuario-logado {
+    color: #67e8f9;
+}
+
+#indicadores .card {
+    border-top: 3px solid #9579ff;
+}
+
+#indicadores p {
+    color: #67e8f9;
+    font-size: 32px !important;
+}
+
+/* 9. TABELAS DO PAINEL */
+.table-responsive {
+    /* Permite rolar a tabela na horizontal em telas pequenas. */
+    overflow-x: auto;
+    border: 1px solid #303d59;
+    border-radius: 10px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th, .table td {
+    background-color: #141d32;
+    color: #edf0ff;
+    border-color: #303d59;
+    padding: 12px;
+    vertical-align: middle;
+    /* O Bootstrap usa uma sombra interna para pintar linhas listradas. */
+    box-shadow: none;
+}
+
+.table th {
+    background-color: #232b47;
+    color: #b9aaff;
+    white-space: nowrap;
+}
+
+.table tbody tr:hover td {
+    background-color: #202d48;
+}
+
+/* 10. RESPONSIVIDADE - ajustes para telas de ate 767px.
+   As classes col-md-* do Bootstrap ja empilham as colunas. */
+@media (max-width: 767px) {
+    header .container {
+        justify-content: center !important;
+        gap: 12px;
+    }
+
+    header .nav {
+        justify-content: center;
+    }
+
+    #inicio {
+        padding: 24px !important;
+    }
+
+    #inicio h2 {
+        font-size: 30px;
+    }
+
+    main .p-4 {
+        padding: 20px !important;
+    }
+
+    #tela-login .card {
+        padding: 24px !important;
+    }
+}

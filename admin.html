@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Configurações básicas de acentuação e responsividade -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Nexgen Tech</title>
+
+  <!-- Bootstrap 5.3 via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS próprio do grupo -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+  <!-- TELA 1: Login obrigatório (aparece primeiro e bloqueia o acesso ao painel) -->
+  <section id="tela-login" class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-5">
+        <div class="card p-4 shadow-sm">
+          <h1 class="h3 mb-2">Login Administrativo</h1>
+          <p class="text-muted">Entre com o usuário e senha de demonstração.</p>
+
+          <form id="form-login">
+            <div class="mb-3">
+              <label for="login-usuario" class="form-label">Usuário:</label>
+              <input type="text" id="login-usuario" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="login-senha" class="form-label">Senha:</label>
+              <!-- type="password" oculta os caracteres digitados -->
+              <input type="password" id="login-senha" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+
+            <!-- Mensagem de erro para campos vazios ou credenciais incorretas -->
+            <p id="msg-login" class="text-danger mt-2 mb-0"></p>
+          </form>
+
+          <hr>
+          <p class="text-center mb-0">
+            <a href="index.html">Voltar para o site público</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 2: Painel Administrativo -->
+  <!-- Nasce com "hidden" para ninguém acessar sem login; o JS remove "hidden" após autenticar -->
+  <div id="painel-admin" hidden>
+
+    <!-- Cabeçalho administrativo com menu interno e perfil do usuário (bolinha + dropdown) -->
+    <header class="bg-dark text-white py-3 mb-4">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h1 class="h4 mb-0">Painel Nexgen Admin</h1>
+        <nav>
+          <ul class="nav">
+            <li class="nav-item"><a class="nav-link text-white" href="#indicadores">Indicadores</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="#categorias">Categorias</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="#produtos">Jogos e Produtos</a></li>
+            <li class="nav-item"><a class="nav-link text-info" href="index.html">Ver Site</a></li>
+          </ul>
+        </nav>
+
+        <!-- Menu do usuário (Dropdown oficial do Bootstrap com bolinha de avatar) -->
+        <div class="dropdown">
+          <button
+            class="btn btn-dark dropdown-toggle d-flex align-items-center gap-2 border-secondary"
+            type="button"
+            id="menu-usuario"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <!-- Bolinha do usuário (avatar com inicial) -->
+            <span
+              class="rounded-circle bg-primary text-white fw-bold d-inline-flex justify-content-center align-items-center"
+              style="width: 32px; height: 32px;"
+            >
+              A
+            </span>
+            <!-- O JS escreve o nome do usuário conectado aqui -->
+            <strong id="usuario-logado">Admin</strong>
+          </button>
+
+          <!-- Menuzinho que abre ao clicar na bolinha/nome -->
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="menu-usuario">
+            <li><h6 class="dropdown-header">Conta conectada</h6></li>
+            <li><a class="dropdown-item" href="#indicadores">Resumo / Dashboard</a></li>
+            <li><a class="dropdown-item" href="index.html">Ir para o Site Público</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <!-- Botão Sair: limpa a sessão e volta para o login sem apagar os cadastros -->
+              <button type="button" id="btn-sair" class="dropdown-item text-danger fw-bold">
+                Sair
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Alerta caso ocorra erro ao ler JSON corrompido no localStorage -->
+      <p id="msg-erro-storage" class="text-danger"></p>
+
+      <!-- SEÇÃO 1: 3 Indicadores calculados dinamicamente pelo JS a partir dos registros -->
+      <section id="indicadores" class="mb-4">
+        <h2 class="h4 mb-3">Resumo do Sistema</h2>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card p-3 text-center shadow-sm">
+              <h3 class="h6 text-muted">Total de Jogos/Produtos</h3>
+              <p id="ind-total-produtos" class="fs-2 fw-bold mb-0">0</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3 text-center shadow-sm">
+              <h3 class="h6 text-muted">Total de Categorias</h3>
+              <p id="ind-total-categorias" class="fs-2 fw-bold mb-0">0</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3 text-center shadow-sm">
+              <h3 class="h6 text-muted">Itens Disponíveis</h3>
+              <p id="ind-disponiveis" class="fs-2 fw-bold mb-0">0</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2: CRUD 1 - Entidade de apoio (Categorias) -->
+      <section id="categorias" class="bg-white p-4 rounded shadow-sm mb-4">
+        <h2 class="h4 mb-3">Gerenciar Categorias</h2>
+
+        <form id="form-categoria" class="row g-3 mb-4">
+          <!-- Campo oculto que guarda o ID da categoria quando estiver em modo de edição -->
+          <input type="hidden" id="cat-id">
+
+          <div class="col-md-3">
+            <label for="cat-codigo" class="form-label">Código:</label>
+            <input type="text" id="cat-codigo" class="form-control" placeholder="Ex: CAT-01" required>
+          </div>
+
+          <div class="col-md-4">
+            <label for="cat-nome" class="form-label">Nome da Categoria:</label>
+            <input type="text" id="cat-nome" class="form-control" placeholder="Ex: Jogos Online" required>
+          </div>
+
+          <div class="col-md-5">
+            <label for="cat-descricao" class="form-label">Descrição:</label>
+            <input type="text" id="cat-descricao" class="form-control" required>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Salvar Categoria</button>
+            <!-- Botão Cancelar: aparece apenas durante a edição para sair sem salvar -->
+            <button type="button" id="btn-cancelar-cat" class="btn btn-secondary" hidden>Cancelar</button>
+            <!-- Mensagens de sucesso, erro ou bloqueio de exclusão com vínculo -->
+            <p id="msg-categoria" class="mt-2 mb-0"></p>
+          </div>
+        </form>
+
+        <!-- Tabela listrada (Bootstrap) com rolagem horizontal no celular (table-responsive) -->
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <!-- O JS preenche as linhas da tabela aqui dentro -->
+            <tbody id="tabela-categorias"></tbody>
+          </table>
+        </div>
+        <p id="vazio-categorias" class="text-muted" hidden>Nenhuma categoria cadastrada.</p>
+      </section>
+
+      <!-- SEÇÃO 3: CRUD 2 - Entidade principal (Jogos e Produtos) vinculada à Categoria -->
+      <section id="produtos" class="bg-white p-4 rounded shadow-sm mb-4">
+        <h2 class="h4 mb-3">Gerenciar Jogos e Produtos</h2>
+
+        <form id="form-produto" class="row g-3 mb-4">
+          <!-- Campo oculto que guarda o ID do produto quando estiver editando -->
+          <input type="hidden" id="prod-id">
+
+          <div class="col-md-3">
+            <label for="prod-codigo" class="form-label">Código:</label>
+            <input type="text" id="prod-codigo" class="form-control" placeholder="Ex: ITEM-01" required>
+          </div>
+
+          <div class="col-md-5">
+            <label for="prod-nome" class="form-label">Nome:</label>
+            <input type="text" id="prod-nome" class="form-control" required>
+          </div>
+
+          <div class="col-md-4">
+            <label for="prod-categoria" class="form-label">Categoria:</label>
+            <!-- Vínculo por ID: o JS alimenta este select com as categorias do CRUD 1 -->
+            <select id="prod-categoria" class="form-select" required>
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label for="prod-descricao" class="form-label">Descrição:</label>
+            <textarea id="prod-descricao" class="form-control" rows="2" required></textarea>
+          </div>
+
+          <div class="col-md-3">
+            <label for="prod-preco" class="form-label">Preço (R$):</label>
+            <input type="number" id="prod-preco" class="form-control" min="0" step="0.01" required>
+          </div>
+
+          <div class="col-md-3">
+            <label for="prod-estoque" class="form-label">Estoque:</label>
+            <input type="number" id="prod-estoque" class="form-control" min="0" required>
+          </div>
+
+          <div class="col-md-3">
+            <label for="prod-plataforma" class="form-label">Plataforma:</label>
+            <input type="text" id="prod-plataforma" class="form-control" placeholder="Ex: PC, PS5" required>
+          </div>
+
+          <div class="col-md-3">
+            <label for="prod-status" class="form-label">Status:</label>
+            <select id="prod-status" class="form-select" required>
+              <option value="Disponível">Disponível</option>
+              <option value="Em Breve">Em Breve</option>
+              <option value="Esgotado">Esgotado</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Salvar Produto</button>
+            <button type="button" id="btn-cancelar-prod" class="btn btn-secondary" hidden>Cancelar</button>
+            <p id="msg-produto" class="mt-2 mb-0"></p>
+          </div>
+        </form>
+
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Plataforma</th>
+                <th>Preço</th>
+                <th>Estoque</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <!-- O JS preenche os produtos cadastrados aqui dentro -->
+            <tbody id="tabela-produtos"></tbody>
+          </table>
+        </div>
+        <p id="vazio-produtos" class="text-muted" hidden>Nenhum produto cadastrado.</p>
+      </section>
+    </main>
+
+    <!-- Rodapé do painel administrativo -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+      <div class="container">
+        <p class="mb-0">Sistema Administrativo - Nexgen Tech</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Bootstrap JS Bundle (necessário para o menuzinho dropdown do usuário abrir ao clicar) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script do painel administrativo (login, CRUDs, indicadores e localStorage) -->
+  <script src="js/admin.js"></script>
+</body>
+</html>
